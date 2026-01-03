@@ -19,8 +19,7 @@ class ApiService {
     // Fallback logic could be improved.
     // For Android emulator, localhost is 10.0.2.2.
     // We'll trust the .env file primarily.
-    baseUrl =
-        dotenv.env['EXPO_PUBLIC_API_URL'] ?? 'https://captolearn.onrender.com';
+    baseUrl = dotenv.env['API_URL'] ?? 'https://captolearn.onrender.com';
 
     _dio = Dio(
       BaseOptions(

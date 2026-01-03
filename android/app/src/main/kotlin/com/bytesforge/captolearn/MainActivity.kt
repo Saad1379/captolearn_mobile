@@ -1,4 +1,4 @@
-package com.example.captolearn_mobile
+package com.bytesforge.captolearn
 
 import io.flutter.embedding.android.FlutterActivity
 
