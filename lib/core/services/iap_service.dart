@@ -12,10 +12,8 @@ class IAPService {
   List<ProductDetails> _products = [];
   StreamSubscription<List<PurchaseDetails>>? _subscription;
 
-  // Product IDs (Consumable, Non-consumable, Subscription)
-  // 'pro_yearly' is just a placeholder example ID.
-  // User asked for "$100 a year", this must be configured in App Connect / Play Console.
-  final Set<String> _kIds = {'pro_annual_100'};
+  // Product IDs
+  final Set<String> _kIds = {'pro_annual'};
 
   bool get isAvailable => _available;
   List<ProductDetails> get products => _products;
@@ -58,21 +56,30 @@ class IAPService {
   }
 
   Future<void> buyProAnnual() async {
-    final ProductDetails? productDetails = _products.firstWhere(
-      (product) => product.id == 'pro_annual_100',
-      orElse: () => _products.isNotEmpty
-          ? _products.first
-          : throw Exception('Product not found'),
-    );
-
-    if (productDetails == null) return;
+    if (_products.isEmpty) {
+      debugPrint('No products available');
+      throw Exception('No products available. Make sure the app is uploaded to Play Console and products are configured.');
+    }
+    
+    ProductDetails? productDetails;
+    for (final product in _products) {
+      if (product.id == 'pro_annual') {
+        productDetails = product;
+        break;
+      }
+    }
+    
+    if (productDetails == null) {
+      debugPrint('Package not found. Available: ${_products.map((p) => p.id).toList()}');
+      throw Exception('Package not found. Available products: ${_products.map((p) => p.id).join(", ")}');
+    }
 
     final PurchaseParam purchaseParam = PurchaseParam(
       productDetails: productDetails,
     );
-    // For iOS subscriptions, we might need simulatesAskToBuyInSandbox depending on environment
-    // For non-consumables/subscriptions:
-    _iap.buyNonConsumable(purchaseParam: purchaseParam);
+    
+    debugPrint('Initiating purchase for: ${productDetails.id}');
+    await _iap.buyNonConsumable(purchaseParam: purchaseParam);
   }
 
   void _listenToPurchaseUpdated(List<PurchaseDetails> purchaseDetailsList) {

@@ -1,7 +1,7 @@
-name: captolearn_mobile
-description: "A new Flutter project."
+name: captolearn
+description: "An AI app for learners."
 publish_to: 'none'
-version: 0.1.0
+version: 0.1.2+9
 
 environment:
   sdk: ^3.10.4

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1057393456568",
+    "project_id": "captolearn-55d92",
+    "storage_bucket": "captolearn-55d92.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1057393456568:android:896d2402b90d4e0cf68b4d",
+        "android_client_info": {
+          "package_name": "com.bytesforge.captolearn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwjkuv6yIPjhrftsI-NyH6y16HZQtcxiQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

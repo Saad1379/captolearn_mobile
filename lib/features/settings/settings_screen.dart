@@ -73,15 +73,41 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
-  void _handleUpgrade() {
+  void _handleUpgrade() async {
     if (_isPro) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('You are already a Pro member!')),
       );
       return;
     }
-    // Trigger purchase
-    _iapService.buyProAnnual();
+    
+    try {
+      // Check if IAP is available
+      if (!_iapService.isAvailable) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('In-app purchases not available')),
+        );
+        return;
+      }
+      
+      // Check if products are loaded
+      if (_iapService.products.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Products not loaded. Please try again.')),
+        );
+        return;
+      }
+      
+      debugPrint('Available products: ${_iapService.products.map((p) => p.id).toList()}');
+      
+      // Trigger purchase
+      await _iapService.buyProAnnual();
+    } catch (e) {
+      debugPrint('Purchase error: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Purchase failed: $e')),
+      );
+    }
   }
 
   @override

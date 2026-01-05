@@ -1,6 +1,6 @@
 {
-    "name": "captolearn_mobile",
-    "short_name": "captolearn_mobile",
+    "name": "Captolearn",
+    "short_name": "captolearn",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
